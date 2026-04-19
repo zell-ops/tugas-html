@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)file:///C:/Users/LENOVO/Downloads/index.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Latihan Web</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+        }
+
+        #box {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background-color: lightblue;
+            display: flex;
+}
+        
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Latihan Interaktif</h1>
+
+    <!-- INPUT -->
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+    <input type="number" id="absen" placeholder="No Absen">
+
+    <div id="box">
+    <img id="gambar-tengah" src="" alt="" style="display:none;">
+</div>
+
+    <p id="output">Halo friend, coba klik tombol dibawah ini</p>
+
+    <button onclick="ubahTeks()">Ubah Teks</button>
+    <button onclick="ubahWarna()">Ubah Warna</button>
+    <button onclick="tampilWaktu()">Tampilkan Waktu</button>
+
+ <script>
+    function ubahTeks() {
+    let nama = document.getElementById('nama').value;
+    let absen = document.getElementById('absen').value;
+    let output = document.getElementById('output');
+
+    let daftarFont = ['Arial', 'Verdana', 'Times New Roman', 'Courier New', 'Impact', 'Comic Sans MS', 'Cursive'];
+    let fontAcak = daftarFont[Math.floor(Math.random() * daftarFont.length)];
+
+    output.style.fontFamily = fontAcak;
+
+    if (nama !== "" && absen !== "") {
+        output.innerHTML = `Halo, ${nama} (Absen: ${absen})`;
+        output.style.color = "green";
+    } else {
+        output.innerHTML = "isi nama dan absen dulu woi!";
+        output.style.color = "red";
+    }
+}
+
+    function ubahWarna() {
+    let warnaAcak = '#' + Math.floor(Math.random()*16777215).toString(16);
+    document.getElementById('box').style.backgroundColor = warnaAcak;
+    document.getElementById('output').style.color = "black";
+}
+
+   function tampilWaktu() {
+        let sekarang = new Date();
+        document.getElementById('output').innerHTML = "Waktu sekarang: " + sekarang.toLocaleTimeString('id-ID');
+    output.style.color = "black";
+    }
+</script>
+
+
+</body></html>
